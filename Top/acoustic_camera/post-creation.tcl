@@ -6,9 +6,9 @@ set base_dir [file join $project_path pynq boards Pynq-Z2 base]
 exec python3 [file join $hw_repo scripts prepare_hog_pynq.py] $hw_repo $project_path
 set old_dir [pwd]
 cd $base_dir
-if {[catch {source [file join $base_dir base.tcl]} result options]} {
+if {[catch {source [file join $base_dir base.tcl]} result]} {
     cd $old_dir
-    return -options $options $result
+    error $result
 }
 cd $old_dir
 set_property ip_repo_paths [file join $project_path pynq boards ip] [current_project]

@@ -18,6 +18,13 @@ PACKAGES = {
     "trace_cntrl_32": "xilinx_com_hls_trace_cntrl_32_1_4.zip",
     "trace_cntrl_64": "xilinx_com_hls_trace_cntrl_64_1_4.zip",
 }
+STAGING_MARKER = ".hog-pynq-staging"
+INPUT_MANIFEST = (
+    f"PYNQ commit: {PYNQ_COMMIT}\n"
+    "PYNQ Base Tcl: patched only for Vivado 2024.2\n"
+    "HDMI TX XDC: extracted from pinned PYNQ Base\n"
+    "HLS package hashes: vendor/pynq-hls/SHA256SUMS\n"
+)
 
 
 def main(repo: Path, project: Path) -> None:
@@ -34,7 +41,13 @@ def main(repo: Path, project: Path) -> None:
 
     destination = project / "pynq/boards"
     if destination.exists():
-        raise SystemExit(f"Refusing to reuse staged PYNQ sources: {destination}")
+        marker = project / STAGING_MARKER
+        legacy_manifest = project / "pynq-inputs.txt"
+        owned_stage = marker.is_file() and marker.read_text().strip() == PYNQ_COMMIT
+        owned_legacy_stage = legacy_manifest.is_file() and legacy_manifest.read_text() == INPUT_MANIFEST
+        if not owned_stage and not owned_legacy_stage:
+            raise SystemExit(f"Refusing to replace unrecognized PYNQ project data: {destination}")
+        shutil.rmtree(project / "pynq")
     destination.mkdir(parents=True)
     shutil.copytree(pynq / "boards/ip", destination / "ip")
     base = destination / "Pynq-Z2/base"
@@ -80,12 +93,8 @@ def main(repo: Path, project: Path) -> None:
         if not (target / "component.xml").is_file():
             raise SystemExit(f"HLS package lacks component.xml: {archive}")
 
-    (project / "pynq-inputs.txt").write_text(
-        f"PYNQ commit: {PYNQ_COMMIT}\n"
-        "PYNQ Base Tcl: patched only for Vivado 2024.2\n"
-        "HDMI TX XDC: extracted from pinned PYNQ Base\n"
-        "HLS package hashes: vendor/pynq-hls/SHA256SUMS\n"
-    )
+    (project / "pynq-inputs.txt").write_text(INPUT_MANIFEST)
+    (project / STAGING_MARKER).write_text(PYNQ_COMMIT + "\n")
 
 
 if __name__ == "__main__":
