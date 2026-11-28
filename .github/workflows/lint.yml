@@ -36,11 +36,13 @@ jobs:
           workdir="${RUNNER_TEMP}/ghdl-work"
           mkdir -p "$workdir"
 
-          # GHDL does not ship Xilinx's UNISIM simulation library. Provide only
-          # the primitive component interfaces used by acoustic_pdm_clock so
-          # its surrounding RTL can still be analyzed; this is not simulation.
+          # GHDL does not ship Xilinx's UNISIM or XPM libraries. Provide only
+          # the component interfaces used by the active RTL for syntax analysis.
+          # These declarations have no simulation behavior.
           ghdl -a --std=93 --work=unisim --workdir="$workdir" \
             ci/ghdl/unisim_vcomponents.vhd
+          ghdl -a --std=93 --work=xpm --workdir="$workdir" \
+            ci/ghdl/xpm_vcomponents.vhd
 
           # Analyze as one ordered source set so later units can use packages
           # and entities analyzed earlier in the same work library.
