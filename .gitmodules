@@ -1,0 +1,6 @@
+[submodule "Hog"]
+	path = Hog
+	url = https://gitlab.com/hog-cern/Hog.git
+[submodule "vendor/PYNQ"]
+	path = vendor/PYNQ
+	url = https://github.com/Xilinx/PYNQ.git
