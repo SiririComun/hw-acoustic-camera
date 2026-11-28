@@ -1,0 +1,10 @@
+src/hdl/acoustic_buzzer_pulse.vhd 93
+src/hdl/acoustic_pdm_clock.vhd 93
+src/hdl/acoustic_pcm_filter_pkg.vhd 93
+src/hdl/acoustic_pdm_pcm_filter.vhd 93
+src/hdl/acoustic_pdm_pcm_continuous_capture.vhd 93
+src/hdl/acoustic_pdm_pcm_continuous_registers.vhd 93
+src/hdl/acoustic_pdm_pcm_continuous_control.vhd 93
+src/hdl/acoustic_pcm_axis_tee.vhd 93
+src/hdl/acoustic_pcm_iq_tracker.vhd 93
+src/hdl/acoustic_video_marker.vhd 93

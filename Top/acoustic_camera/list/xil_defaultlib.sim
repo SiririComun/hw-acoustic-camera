@@ -1,0 +1,5 @@
+sim/tb_acoustic_pcm_iq_tracker.vhd 93
+sim/tb_acoustic_video_marker.vhd 93
+sim/tb_pdm_pcm_continuous_capture.vhd 93
+sim/tb_pdm_pcm_continuous_registers.vhd 93
+sim/tb_pdm_pcm_filter.vhd 93

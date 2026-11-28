@@ -1,0 +1,4 @@
+src/con/pynq_z2_buzzer.xdc
+src/con/pynq_z2_pcm.xdc
+src/con/pynq_z2_pcm_continuous_timing.xdc
+src/con/phase11_marker_cdc.xdc
