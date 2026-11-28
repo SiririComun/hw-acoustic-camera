@@ -1,11 +1,18 @@
 # Hog migration for the acoustic camera PL
 
 This branch introduces a Hog-owned Vivado project for the PYNQ-Z2 camera.
-`Hog/Do CREATE` creates the Vivado project, and `Hog/Do WORKFLOW` is the intended
-implementation entry point. The former `scripts/build_phase11_combined.sh`
-remains available as a reference until the Hog result has been built and
-checked on the board. No Hog synthesis or bitstream has yet been run for this
-migration.
+`Hog/Do CREATE` creates the Vivado project, and `Hog/Do WORKFLOW` is the
+implementation entry point. On 2026-11-28, Hog `WORKFLOW` completed with
+Vivado 2024.2.2 and generated `base.bit` and `base.hwh` for HW commit
+`05e973a50017dbf30e75c27c7bb8b9d193576896`. The local, ignored build directory
+`builds/hog-acoustic-camera-2026-11-28-05e973a/` contains the pair, timing/DRC
+reports and manifest. Routed results were WNS `+0.214808 ns`, TNS `0`, WHS
+`+0.017292 ns`, THS `0`, with zero DRC errors. Vivado also reported a critical
+warning for the generated HDMI serial clock; Hog reported source-list/config
+mismatches and set its global version to `0.0.0`. The result has not been
+deployed to or validated on the PYNQ-Z2 board. The older
+`scripts/build_phase11_combined.sh` remains available as a historical/fallback
+flow until the Hog overlay and PS runtime have been accepted on the board.
 
 ## Fixed inputs
 
@@ -33,7 +40,7 @@ The resulting address map is PCM `0x43C80000`, DMA `0x40400000`, marker GPIO
 PCM DMA stays on HP2. The Pmod B PCM pins, buzzer pin, timing constraints,
 and marker CDC constraint are retained.
 
-## Commands for the later, authorized validation
+## Reproducing and packaging the build
 
 From a clean, committed checkout with Vivado 2024.2.2 in `PATH`:
 
@@ -51,11 +58,10 @@ The package command checks the current module-reference tree and tracker OOC
 checkpoints, rejects the known stale R10 tracker checkpoint, checks key HWH
 addresses, requires closed timing and the Phase 11 reports, and writes
 `base.bit`, `base.hwh`, reports, and a SHA-256 manifest. It refuses
-to overwrite an output directory or package from a dirty Git checkout. The
-BIT/HWH files must still be checked in the PS and on the PYNQ-Z2 board before
-this flow replaces the former build. In particular, physical AoA calibration,
-continuous detection behavior, buzzer timing, and HDMI rendering have not been
-accepted by this migration alone.
+to overwrite an output directory or package from a dirty Git checkout. A
+generated PC overlay is not board validation. Physical AoA calibration,
+continuous detection behavior, buzzer timing, and HDMI rendering still need
+PYNQ-Z2 validation before this flow replaces the former board-used build.
 
 ## Transition note
 
